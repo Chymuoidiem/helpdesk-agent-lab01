@@ -32,46 +32,25 @@ Trong phạm vi bài thực hành, Agent sẽ:
 
 Placidusax xác định 5 nhóm yêu cầu thường gặp:
 
-  --------------------------------------------------------------------------
-  STT               Loại yêu cầu      Intent dự kiến       Ví dụ câu hỏi
-  ----------------- ----------------- -------------------- -----------------
-  1                 Tra cứu đơn hàng  `ORDER_STATUS`       "Đơn hàng PC001
-                                                           của tôi đang ở
-                                                           trạng thái nào?"
+| Nhóm yêu cầu | Intent | Ví dụ |
+| --- | --- | --- |
+| Tra cứu đơn hàng | `ORDER_STATUS` | Đơn PC001, số điện thoại 0900000001, đang ở đâu? |
+| Kiểm tra tồn kho | `CHECK_INVENTORY` | Mã hàng PL-TS-001 còn hàng không? |
+| Tư vấn kích cỡ | `SIZE_ADVICE` | Tôi cao 1m60, nặng 50kg thì nên chọn size nào? |
+| Đổi hoặc trả hàng | `RETURN_EXCHANGE` | Tôi muốn đổi chiếc quần vừa nhận thì cần làm gì? |
+| Giao hàng và thanh toán | `SHIPPING_PAYMENT` | Shop có giao hàng COD không và phí vận chuyển bao nhiêu? |
 
-  2                 Kiểm tra tồn kho  `CHECK_INVENTORY`    "Mã hàng
-                                                           PL-TS-001, áo
-                                                           thun đen size M
-                                                           còn hàng không?"
-
-  3                 Tư vấn kích cỡ    `SIZE_ADVICE`        "Tôi cao 1m60,
-                                                           nặng 50kg thì nên
-                                                           chọn size nào?"
-
-  4                 Đổi hoặc trả hàng `RETURN_EXCHANGE`    "Tôi muốn đổi
-                                                           chiếc quần vừa
-                                                           nhận thì cần làm
-                                                           gì?"
-
-  5                 Hỏi về giao hàng  `SHIPPING_PAYMENT`   "Shop có giao
-                    và thanh toán                          hàng COD không và
-                                                           phí vận chuyển
-                                                           bao nhiêu?"
-  --------------------------------------------------------------------------
-
-## 4. Chức năng dự kiến của Helpdesk Agent
+## 4. Chức năng của Helpdesk Agent
 
 ### 4.1. Phân loại ý định
 
-Agent xác định nhóm yêu cầu của khách hàng và trích xuất các trường
-thông tin cần thiết:
+Schema Pydantic `IntentResult` trong `src/schemas.py` định nghĩa ba trường
+`intent`, `order_id` và `phone` theo yêu cầu bước 2.
 
--   `intent`: loại yêu cầu.
--   `order_id`: mã đơn hàng nếu khách hàng cung cấp.
--   `phone`: số điện thoại nếu khách hàng cung cấp.
-
-Cấu trúc dữ liệu sẽ được định nghĩa bằng Pydantic ở phần triển khai tiếp
-theo.
+Ở bước 4, agent gửi câu hỏi và danh sách hai công cụ cho LLM. Dựa trên
+hướng dẫn trong `SYSTEM_PROMPT`, LLM quyết định trả lời trực tiếp, hỏi
+thêm thông tin hoặc chọn công cụ và truyền tham số. Python thực thi
+công cụ và gửi kết quả về cho LLM.
 
 ### 4.2. Tra cứu đơn hàng
 
@@ -99,8 +78,10 @@ Kết quả tra cứu cần thể hiện mặt hàng phù hợp và số lượn
 
 ### 4.4. Kiểm soát vòng lặp xử lý
 
-Agent có ngân sách số bước xử lý tối đa. Hệ thống cũng cần phát hiện khi
-Agent lặp lại cùng một thao tác để tránh xử lý vô hạn.
+Agent dừng khi model trả lời, khi hết 8 bước hoặc trước lần gọi thứ 3
+của cùng một tool với cùng tham số. Thứ tự khóa JSON không ảnh hưởng
+đến bộ đếm. Mỗi bước tương ứng với một lượt hỏi model, có thể có
+nhiều lệnh gọi tool. SDK được phép thử lại một lần với lỗi tạm thời.
 
 ## 5. Phạm vi và giới hạn
 
@@ -113,4 +94,23 @@ Agent lặp lại cùng một thao tác để tránh xử lý vô hạn.
 -   Khi thiếu thông tin hoặc không tìm thấy dữ liệu, Agent cần thông báo
     rõ và đề nghị khách hàng cung cấp thêm thông tin hoặc liên hệ nhân
     viên hỗ trợ.
-------------------------------------------------------------------------
+
+## 6. Chạy trên Windows (PowerShell)
+
+Từ thư mục gốc của dự án, tạo môi trường nếu chưa có rồi cài thư viện.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### Dùng API FIT AI
+
+Đặt khóa trong biến môi trường `FITAI_API_KEY` hoặc trong tệp `.env` ở thư mục gốc. Tệp này đã được loại khỏi Git. Hai biến tùy chọn là `FITAI_BASE_URL` (mặc định `https://api-fit.hcmus.edu.vn/v1`) và `FITAI_MODEL` (mặc định `Qwen-27B`).
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m src.agent --check-api
+.\.venv\Scripts\python.exe -X utf8 -m src.agent
+```
+
+Lệnh đầu gửi “Xin chào” qua Chat Completions để kiểm tra kết nối cơ bản. Lệnh thứ hai chạy agent có khai báo hai tool. Mỗi câu hỏi là một lượt độc lập. Khi tra đơn, hãy nhập mã đơn và số điện thoại trong cùng câu. Nhập `exit` để thoát.
