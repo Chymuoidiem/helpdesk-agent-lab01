@@ -1,0 +1,101 @@
+[
+    {
+        "product_code": "PL-TS-001",
+        "product_name": "Áo thun",
+        "color": "Đen",
+        "size": "M",
+        "stock": 25,
+        "price": 199000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-TS-002",
+        "product_name": "Áo thun",
+        "color": "Đen",
+        "size": "L",
+        "stock": 12,
+        "price": 199000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-TS-003",
+        "product_name": "Áo thun",
+        "color": "Trắng",
+        "size": "M",
+        "stock": 0,
+        "price": 199000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-TS-004",
+        "product_name": "Áo thun",
+        "color": "Trắng",
+        "size": "L",
+        "stock": 8,
+        "price": 199000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-SM-001",
+        "product_name": "Áo sơ mi",
+        "color": "Trắng",
+        "size": "M",
+        "stock": 8,
+        "price": 329000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-SM-002",
+        "product_name": "Áo sơ mi",
+        "color": "Trắng",
+        "size": "L",
+        "stock": 5,
+        "price": 329000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-JE-001",
+        "product_name": "Quần jeans",
+        "color": "Xanh",
+        "size": "L",
+        "stock": 0,
+        "price": 499000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-JE-002",
+        "product_name": "Quần jeans",
+        "color": "Xanh",
+        "size": "M",
+        "stock": 4,
+        "price": 499000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-DR-001",
+        "product_name": "Váy",
+        "color": "Đen",
+        "size": "S",
+        "stock": 15,
+        "price": 215000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-DR-002",
+        "product_name": "Váy",
+        "color": "Đỏ",
+        "size": "M",
+        "stock": 3,
+        "price": 239000,
+        "currency": "VND"
+    },
+    {
+        "product_code": "PL-AC-001",
+        "product_name": "Thắt lưng",
+        "color": "Đen",
+        "size": "Freesize",
+        "stock": 10,
+        "price": 129000,
+        "currency": "VND"
+    }
+]
