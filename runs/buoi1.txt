@@ -1,0 +1,28 @@
+=== PLACIDUSAX HELPDESK AGENT ===
+
+--- Test Case 1: Order Status ---
+
+Khách hàng: Đơn hàng PC001 của tôi đang ở đâu? Số điện thoại là 0900000001
+
+Placidusax: Chào bạn, đơn hàng **PC001** của bạn hiện đang ở trạng thái: **Đang giao hàng** (cập nhật ngày 12/12/2026).
+
+Chi tiết đơn hàng:
+- Áo thun (màu Đen, size M) – 1 cái
+- Váy (màu Đen, size S) – 1 cái
+- Tổng tiền: **414.000 VND**
+
+Bạn vui lòng chờ đơn vị vận chuyển giao hàng trong vài ngày tới. Nếu có thắc mắc thêm, bạn cứ nhắn cho shop nhé!
+
+--- Test Case 2: Check Inventory ---
+
+Khách hàng: Shop còn áo thun màu đen size L không? Còn bao nhiêu cái?
+
+Placidusax: Dạ có ạ! Áo thun màu đen size L (mã PL-TS-002) hiện còn **12 cái**, giá **199.000đ**.
+
+Bạn có muốn đặt hàng hay cần hỗ trợ thêm gì không ạ?
+
+--- Test Case 3: Missing Information ---
+
+Khách hàng: Kiểm tra giúp tôi đơn hàng PC002
+
+Placidusax: Chào bạn, để tra cứu đơn hàng PC002, bạn vui lòng cung cấp thêm **số điện thoại** đã dùng khi đặt hàng nhé.
